@@ -2,9 +2,17 @@ class KittensController < ApplicationController
   before_action :set_kitten, only: %i[ show edit update destroy ]
   def index
     @kittens = Kitten.all
+    respond_to do |format|
+      format.html
+      format.json { render json: @kittens }
+    end
   end
 
   def show
+    respond_to do |format|
+      format.html
+      format.json { render json: @kitten }
+    end
   end
 
   def new
@@ -14,7 +22,7 @@ class KittensController < ApplicationController
   def create
     @kitten = Kitten.new(kitten_params)
     if @kitten.save
-      redirect_to @kitten, notice: "Kitten Created!"
+      redirect_to @kitten, notice: "Kitten Created! :)"
     else
       render :new, status: :unprocessable_entity
     end
