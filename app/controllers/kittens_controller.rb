@@ -14,7 +14,7 @@ class KittensController < ApplicationController
   def create
     @kitten = Kitten.new(kitten_params)
     if @kitten.save
-      redirect_to @kitten
+      redirect_to @kitten, notice: "Kitten Created!"
     else
       render :new, status: :unprocessable_entity
     end
@@ -25,7 +25,7 @@ class KittensController < ApplicationController
 
   def update
     if @kitten.update(kitten_params)
-      redirect_to @kitten
+      redirect_to @kitten, notice: "Kitten Updated!"
     else
       render :edit, status: :unprocessable_entity
     end
@@ -33,7 +33,7 @@ class KittensController < ApplicationController
 
   def destroy
     @kitten.destroy
-    redirect_to root_path
+    redirect_to root_path, notice: "Kitten deleted :("
   end
 
   private

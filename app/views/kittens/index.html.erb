@@ -1,5 +1,12 @@
 <h1>Kittens index</h1>
 
+<%= link_to "Add new kitten", new_kitten_path %>
 <% @kittens.each do |kitten| %>
-    <p><%= kitten.name %></p>
+    <div>
+        <p>
+            <%= link_to kitten.name, kitten %>
+             | 
+            <%= link_to "delete", kitten, data: {turbo_method: :delete, turbo_confirm: "Are you sure?"}%>
+        </p>
+    <div>
 <% end %>
